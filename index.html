@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081522">
+<title>Line Play • Activity Tracker</title>
+<style>
+:root{--bg:#071522;--panel:#102438;--panel2:#142d43;--text:#eaf6ff;--muted:#9bb5c9;--accent:#55c8ff;--accent2:#a2e6ff;--line:#24445d;--good:#76dfba;--shadow:0 18px 45px #0005}
+[data-theme="light"]{--bg:#eef8ff;--panel:#fff;--panel2:#e4f4ff;--text:#153149;--muted:#668196;--accent:#169edb;--accent2:#b9eaff;--line:#c9e3f2;--good:#168c69;--shadow:0 14px 35px #397ca51c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#174365 0,transparent 55%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:100px}
+[data-theme="light"] body{background:radial-gradient(ellipse at 50% -20%,#d3f0ff 0,transparent 55%),var(--bg)}
+header{max-width:760px;margin:auto;padding:26px 18px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand small{color:var(--accent);letter-spacing:.16em;font-weight:800;font-size:10px}.brand h1{font-size:23px;margin:3px 0 0;letter-spacing:-.5px}.theme{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:99px;padding:10px 13px;font-size:17px;cursor:pointer}
+main{max-width:760px;margin:auto;padding:12px 16px}.intro{margin:8px 2px 20px}.intro h2{font-size:20px;margin:0 0 5px}.intro p{color:var(--muted);font-size:13px;margin:0}
+.cards{display:grid;gap:13px}.card{background:linear-gradient(145deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:20px;padding:17px;box-shadow:var(--shadow);position:relative;overflow:hidden}.card h3{font-size:17px;margin:0 0 6px}.desc{font-size:13px;color:var(--muted);white-space:pre-wrap;line-height:1.55}.meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.chip{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:var(--muted);background:#ffffff08}.progressrow{display:flex;justify-content:space-between;align-items:center;margin:15px 0 8px;font-size:12px;color:var(--muted)}.track{height:7px;background:#7895a522;border-radius:99px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--good));border-radius:99px}
+.group{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}.grouphead{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;margin-bottom:8px}.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:6px}.check{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:12px;color:var(--text);background:#ffffff06}.check input{accent-color:var(--accent);width:16px;height:16px}.check.done{color:var(--muted);text-decoration:line-through;opacity:.65}
+.completed{min-height:140px}.stamp{position:absolute;right:15px;top:15px;width:74px;height:74px;border:2px solid var(--good);border-radius:50%;display:grid;place-items:center;color:var(--good);font-size:12px;font-weight:900;transform:rotate(-13deg);text-align:center;line-height:1.25;background:#76dfba12;box-shadow:0 0 0 4px #76dfba16}.completed h3,.completed .desc{padding-right:82px}.empty{border:1px dashed var(--line);border-radius:18px;text-align:center;padding:35px 18px;color:var(--muted);font-size:13px}.empty b{display:block;font-size:28px;margin-bottom:8px;color:var(--accent)}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:10px 20px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:min(12vw,90px);align-items:center}
+nav button{background:none;border:0;color:var(--muted);font:inherit;cursor:pointer;min-width:58px;display:grid;justify-items:center;gap:3px;font-size:11px}nav button.active{color:var(--accent)}nav .ico{font-size:21px}
+nav .add{width:58px;height:58px;min-width:58px;border:1.5px solid var(--accent);border-radius:50%;color:var(--accent);font-size:31px;font-weight:300;display:grid;place-items:center;background:var(--panel);box-shadow:0 5px 22px #159edb25}
+.overlay{position:fixed;inset:0;background:#020912bb;z-index:10;display:none;align-items:flex-end;justify-content:center;padding:12px}.overlay.show{display:flex}.modal{background:var(--panel);border:1px solid var(--line);border-radius:23px 23px 18px 18px;width:min(100%,620px);max-height:92vh;overflow:auto;padding:20px;box-shadow:var(--shadow)}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modalhead h2{font-size:19px;margin:0}.close{border:0;background:var(--panel2);color:var(--text);border-radius:50%;width:34px;height:34px;font-size:20px}
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}input,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:11px 12px;color:var(--text);font:inherit;font-size:14px;outline:none}input:focus,textarea:focus{border-color:var(--accent)}textarea{min-height:72px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{font-size:11px;color:var(--muted);margin-top:5px}.emojirow{display:grid;grid-template-columns:1fr 100px;gap:8px;margin:7px 0}.emojirow input{min-width:0}.smallbtn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:8px 11px;font-size:12px}.actions{display:flex;gap:9px;margin-top:18px}.primary{background:var(--accent);color:#042033;border:0;border-radius:12px;padding:12px 16px;font-weight:800;flex:1}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+@media(min-width:620px){.overlay{align-items:center}.modal{border-radius:23px}.card{padding:20px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><small>LINE PLAY · ORGANIZER</small><h1>Activity Tracker</h1></div><button class="theme" id="themeBtn" aria-label="เปลี่ยนธีม">☀️</button></header>
+<main>
+ <section class="intro"><h2 id="sectionTitle">กิจที่กำลังทำอยู่</h2><p id="sectionSub">ติดตามเดดไลน์และเช็คลิสต์การส่งใจของคุณ</p></section>
+ <section class="cards" id="cards"></section>
+</main>
+<nav>
+ <button id="homeTab" class="active"><span class="ico">⌂</span>หน้าหลัก</button>
+ <button class="add" id="addBtn" aria-label="เพิ่มกิจ">+</button>
+ <button id="historyTab"><span class="ico">◷</span>ประวัติ</button>
+</nav>
+<div class="overlay" id="overlay">
+ <form class="modal" id="activityForm">
+  <div class="modalhead"><h2>เพิ่มกิจใหม่ ✦</h2><button type="button" class="close" id="closeBtn">×</button></div>
+  <label>ชื่อผู้จัดกิจ (ผจ.)</label><input name="organizer" required placeholder="เช่น ชื่อผู้จัดกิจ">
+  <label>รายละเอียดกิจ</label><textarea name="details" placeholder="รายละเอียดหรือเงื่อนไขของกิจ"></textarea>
+  <div class="two"><div><label>วันที่เดดไลน์</label><input name="date" type="date" required></div><div><label>เวลาเดดไลน์</label><input name="time" type="time" required></div></div>
+  <div class="two"><div><label>เลต (Late)</label><input name="late" placeholder="เช่น +30/day"></div><div><label>จำนวนคนที่ลงกิจ</label><input name="people" type="number" min="0" placeholder="เช่น 25"></div></div>
+  <label>ชื่อตัวแทน (ตท.) ของเรา</label><input name="rep" required placeholder="เช่น rch">
+  <label>อิโมจิที่ต้องส่ง และจำนวนใจของแต่ละอิโมจิ</label>
+  <div id="emojiRows"><div class="emojirow"><input class="emoji" placeholder="อิโมจิ เช่น 🚙" required><input class="count" type="number" min="1" placeholder="จำนวนใจ" value="30" required></div></div>
+  <button type="button" class="smallbtn" id="addEmoji">＋ เพิ่มอิโมจิ</button>
+  <p class="hint">ใส่จำนวนใจแยกแต่ละอิโมจิได้ ระบบจะสร้างเช็คลิสต์ตามจำนวน เช่น rch 🚙 1 ถึง rch 🚙 30</p>
+  <div class="actions"><button type="button" class="secondary" id="cancelBtn">ยกเลิก</button><button class="primary" type="submit">สร้างกิจ</button></div>
+ </form>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+let activities=JSON.parse(localStorage.getItem('lp-activities')||'[]'), view='home';
+const save=()=>localStorage.setItem('lp-activities',JSON.stringify(activities));
+function setView(v){view=v;$('#homeTab').classList.toggle('active',v==='home');$('#historyTab').classList.toggle('active',v==='history');$('#sectionTitle').textContent=v==='home'?'กิจที่กำลังทำอยู่':'ประวัติกิจที่เสร็จแล้ว';$('#sectionSub').textContent=v==='home'?'ติดตามเดดไลน์และเช็คลิสต์การส่งใจของคุณ':'กิจที่คุณทำเช็คลิสต์ครบทุกดวงแล้ว';render()}
+function total(a){return a.items.reduce((s,x)=>s+x.count,0)}
+function checked(a){return a.items.reduce((s,x)=>s+x.done.filter(Boolean).length,0)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const list=activities.filter(a=>view==='home'?!a.completed:a.completed);const root=$('#cards');
+ if(!list.length){root.innerHTML=`<div class="empty"><b>${view==='home'?'＋':'♡'}</b>${view==='home'?'ยังไม่มีกิจที่กำลังทำอยู่<br>กดปุ่ม + เพื่อเพิ่มกิจแรกของคุณ':'ยังไม่มีประวัติกิจที่เสร็จแล้ว'}</div>`;return}
+ root.innerHTML=list.map(a=>{
+  const done=checked(a),all=total(a),pct=all?Math.round(done/all*100):0;
+  const base=`<h3>${esc(a.organizer)}</h3><div class="desc">${esc(a.details||'ไม่มีรายละเอียดเพิ่มเติม')}</div><div class="meta"><span class="chip">🗓 ${esc(a.date)} · ${esc(a.time)}</span>${a.late?`<span class="chip">⏳ เลต ${esc(a.late)}</span>`:''}${a.people!==''?`<span class="chip">👥 ${esc(a.people)} คน</span>`:''}</div>`;
+  if(a.completed)return `<article class="card completed"><div class="stamp">✓<br>เสร็จแล้ว</div>${base}</article>`;
+  let groups=a.items.map((it,i)=>`<div class="group"><div class="grouphead"><span>${esc(a.rep)} ${esc(it.emoji)}</span><span>${it.done.filter(Boolean).length}/${it.count}</span></div><div class="checks">${it.done.map((v,j)=>`<label class="check ${v?'done':''}"><input type="checkbox" data-a="${a.id}" data-i="${i}" data-j="${j}" ${v?'checked':''}>${esc(a.rep)} ${esc(it.emoji)} ${j+1}</label>`).join('')}</div></div>`).join('');
+  return `<article class="card">${base}<div class="progressrow"><span>ความคืบหน้า</span><b>${done}/${all} ใจ · ${pct}%</b></div><div class="track"><div class="fill" style="width:${pct}%"></div></div>${groups}</article>`;
+ }).join('');
+ root.querySelectorAll('input[type=checkbox]').forEach(el=>el.addEventListener('change',e=>{
+  const {a,i,j}=e.target.dataset;const item=activities.find(x=>x.id===a);item.items[+i].done[+j]=e.target.checked;
+  if(checked(item)===total(item))item.completed=true;save();render();
+ }));
+}
+function openModal(){$('#overlay').classList.add('show')}
+function closeModal(){$('#overlay').classList.remove('show')}
+$('#addBtn').onclick=openModal;$('#closeBtn').onclick=closeModal;$('#cancelBtn').onclick=closeModal;
+$('#homeTab').onclick=()=>setView('home');$('#historyTab').onclick=()=>setView('history');
+$('#themeBtn').onclick=()=>{const light=document.documentElement.dataset.theme!=='light';document.documentElement.dataset.theme=light?'light':'dark';$('#themeBtn').textContent=light?'🌙':'☀️';localStorage.setItem('lp-theme',light?'light':'dark')};
+if(localStorage.getItem('lp-theme')==='light'){$('#themeBtn').click()}
+$('#addEmoji').onclick=()=>{const row=document.createElement('div');row.className='emojirow';row.innerHTML='<input class="emoji" placeholder="อิโมจิ เช่น 🍒" required><input class="count" type="number" min="1" placeholder="จำนวนใจ" required>';$('#emojiRows').append(row)};
+$('#activityForm').onsubmit=e=>{
+ e.preventDefault();const f=new FormData(e.target);const emojis=[...document.querySelectorAll('#emojiRows .emojirow')].map(r=>({emoji:r.querySelector('.emoji').value.trim(),count:Math.max(1,parseInt(r.querySelector('.count').value,10)||1),done:Array(Math.max(1,parseInt(r.querySelector('.count').value,10)||1)).fill(false)})).filter(x=>x.emoji);
+ if(!emojis.length)return;
+ activities.unshift({id:crypto.randomUUID(),organizer:f.get('organizer').trim(),details:f.get('details').trim(),date:f.get('date'),time:f.get('time'),late:f.get('late').trim(),people:f.get('people'),rep:f.get('rep').trim(),items:emojis,completed:false});
+ save();e.target.reset();$('#emojiRows').innerHTML='<div class="emojirow"><input class="emoji" placeholder="อิโมจิ เช่น 🚙" required><input class="count" type="number" min="1" placeholder="จำนวนใจ" value="30" required></div>';closeModal();setView('home');
+};
+render();
+</script>
+</body>
+                                                                                                     </html>
